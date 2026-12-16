@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deekshith Kandagadla</title>
+<meta name="claude:search" content="A personal portfolio site for an AI/ML engineer, with an animated diagram of a retrieval agent graph in the opening screen. Visitors read his experience, projects, skills and education and follow links to his GitHub repositories. Steel grey, black and signal red design with smooth scrolling and motion. Also called a developer portfolio, personal website or online resume.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--panel:light-dark(#d5dbe0,#22272c);--ink:light-dark(#0b0d0f,#eef1f3);--soft:light-dark(#4a535b,#a7b0b8);--line:light-dark(#b7c0c8,#343b42);--red:#e8251a;--card:light-dark(#ffffff,#1b1f23)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4vw,44px);font-weight:700}
+a{color:inherit}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--soft);max-width:62ch;font-size:17px}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:0 50%;z-index:60}
+nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);max-width:none}
+nav b{font-family:"Inter Tight";font-size:18px;white-space:nowrap}
+nav b i{font-style:normal;color:var(--red)}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;font-size:15px;font-weight:500;padding:10px 12px;border-radius:8px;color:var(--soft);transition:color .25s,background .25s}
+.links a:hover,.links a:focus-visible{color:var(--ink);background:var(--panel);outline:none}
+@media(max-width:640px){nav b{display:none}}
+</style>
+<div id="bar"></div>
+<nav><div class="wrap"><b>DK<i>.</i></b><div class="links"><a href="#work">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
+
+<style>
+#hero{background:var(--panel);padding-block:clamp(40px,6vw,88px)}
+#hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+#hero h1{font-size:clamp(40px,6vw,64px);font-weight:700;letter-spacing:-.02em}
+#hero .role{font-family:"Inter Tight";font-weight:600;font-size:clamp(20px,2.4vw,26px);margin:14px 0 16px}
+#hero .role span{color:var(--red)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:22px 0 28px;color:var(--soft);font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink);transition:transform .25s,background .25s,color .25s}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);background:var(--red);border-color:var(--red);color:#fff;outline:none}
+.graph{background:var(--card);border-radius:20px;padding:clamp(12px,2vw,22px);box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
+.graph svg{width:100%;height:auto;display:block}
+.graph p{margin:8px 4px 0;font-size:13px;color:var(--soft)}
+.g-edge{stroke:var(--line);stroke-width:2;fill:none}
+.g-flow{stroke:var(--red);stroke-width:2.5;fill:none;stroke-dasharray:6 10;animation:flow 1.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-32}}
+.g-node rect{fill:var(--panel);stroke:var(--ink);stroke-width:1.5}
+.g-node.hot rect{fill:var(--red);stroke:var(--red)}
+.g-node.hot text{fill:#fff}
+.g-node text{font:600 13px Inter,sans-serif;fill:var(--ink)}
+.g-node .sub{font:400 11px Inter,sans-serif;fill:var(--soft)}
+.g-node.hot .sub{fill:#ffe1de}
+.pulse{fill:var(--red)}
+@media(max-width:860px){#hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header id="hero" class="band">
+  <div class="wrap">
+    <div class="intro">
+      <h1 class="split">Deekshith Kandagadla</h1>
+      <p class="role">AI/ML Engineer <span>·</span> LLM agents, RAG and retrieval</p>
+      <p class="lead">I build retrieval, ingestion and evaluation pieces for LLM applications: LangGraph agents, FAISS vector search, Python/FastAPI services and Dockerized deployments. M.S. in Computer Science, 4.0 GPA.</p>
+      <div class="meta"><span>Austin, TX</span><span>deekshith.kanda.111@gmail.com</span><span>Open to onsite roles</span></div>
+      <div class="btns">
+        <a class="btn main" href="#projects">See projects</a>
+        <a class="btn" href="https://github.com/deekshithkandagadla">GitHub</a>
+      </div>
+    </div>
+    <figure class="graph" aria-label="Diagram of a LangGraph retrieval agent: ingestion feeds a FAISS index, and a query passes through rewrite, retrieve, re-rank and answer nodes, with evaluation checking the results">
+      <svg viewBox="0 0 560 360" role="img">
+        <path class="g-edge" id="e1" d="M120 70 H210"/>
+        <path class="g-edge" id="e2" d="M330 70 H400 Q440 70 440 110 V140"/>
+        <path class="g-edge" id="e3" d="M440 200 V230"/>
+        <path class="g-edge" id="e4" d="M380 260 H330"/>
+        <path class="g-edge" id="e5" d="M210 260 H150"/>
+        <path class="g-edge" id="e6" d="M270 330 V290"/>
+        <path class="g-edge" d="M90 230 V100" stroke-dasharray="4 6"/>
+        <path class="g-flow" d="M120 70 H210"/>
+        <path class="g-flow" d="M330 70 H400 Q440 70 440 110 V140"/>
+        <path class="g-flow" d="M440 200 V230"/>
+        <path class="g-flow" d="M380 260 H330"/>
+        <path class="g-flow" d="M210 260 H150"/>
+        <path class="g-flow" d="M270 330 V290" style="animation-duration:2.2s"/>
+        <g class="g-node"><rect x="20" y="40" width="100" height="60" rx="12"/><text x="70" y="67" text-anchor="middle">Question</text><text class="sub" x="70" y="85" text-anchor="middle">from an engineer</text></g>
+        <g class="g-node hot"><rect x="210" y="40" width="120" height="60" rx="12"/><text x="270" y="67" text-anchor="middle">Rewrite</text><text class="sub" x="270" y="85" text-anchor="middle">query node</text></g>
+        <g class="g-node hot"><rect x="380" y="140" width="120" height="60" rx="12"/><text x="440" y="167" text-anchor="middle">Retrieve</text><text class="sub" x="440" y="185" text-anchor="middle">FAISS search</text></g>
+        <g class="g-node hot"><rect x="380" y="230" width="120" height="60" rx="12"/><text x="440" y="257" text-anchor="middle">Re-rank</text><text class="sub" x="440" y="275" text-anchor="middle">top-k results</text></g>
+        <g class="g-node"><rect x="210" y="230" width="120" height="60" rx="12"/><text x="270" y="257" text-anchor="middle">Answer</text><text class="sub" x="270" y="275" text-anchor="middle">LLM response</text></g>
+        <g class="g-node"><rect x="30" y="230" width="120" height="60" rx="12"/><text x="90" y="257" text-anchor="middle">Ingest</text><text class="sub" x="90" y="275" text-anchor="middle">chunk + embed</text></g>
+        <g class="g-node"><rect x="210" y="310" width="120" height="44" rx="12"/><text x="270" y="337" text-anchor="middle">Evaluate</text></g>
+        <circle class="pulse" id="dot" r="6" cx="120" cy="70"/>
+      </svg>
+      <p>The kind of retrieval graph I work on: ingestion fills the index, LangGraph nodes answer, evaluation keeps score.</p>
+    </figure>
+  </div>
+</header>
+
+<style>
+#work .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(24px,4vw,64px)}
+.job{position:relative;padding:0 0 40px 32px;border-left:2px solid var(--line)}
+.job:last-child{padding-bottom:0}
+.job::before{content:"";position:absolute;left:-9px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--red)}
+.job h3{font-size:24px;font-weight:700}
+.when{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--soft);font-size:15px;margin:6px 0 14px}
+.when b{color:var(--ink);font-weight:600}
+.job ul{margin:0;padding-left:18px;display:grid;gap:8px;max-width:70ch}
+.job li::marker{color:var(--red)}
+.job li b{font-weight:600}
+@media(max-width:860px){#work .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="work" class="band">
+  <div class="wrap">
+    <div><h2 class="rise">Experience</h2><p class="lead rise">Retrieval, ingestion and evaluation work on an AI support assistant, and two years keeping operations data clean at Amazon.</p></div>
+    <div class="jobs">
+      <article class="job rise">
+        <h3>SMD Technosol</h3>
+        <div class="when"><b>AI/ML Engineer Intern</b><span>Client: Meta</span><span>Oct 2024 – Present</span></div>
+        <ul>
+          <li>Contributed to the Data Infrastructure org's AI support assistant, which answers engineers' questions about data pipelines, tables and tooling.</li>
+          <li><b>Retrieval:</b> built LangGraph retrieval nodes (query rewriting, FAISS vector search, re-ranking) that pass results downstream through shared state and conditional edges; p95 retrieval latency under about 200 ms.</li>
+          <li><b>Ingestion:</b> wrote Python jobs that clean, chunk and embed runbooks, pipeline docs and past support threads into FAISS indexes.</li>
+          <li><b>Evaluation:</b> built test sets and compared prompts, chunk sizes and embedding models offline before release.</li>
+          <li>Shipped retrieval and ingestion services in Docker through GitHub Actions CI/CD and monitored latency and retrieval quality.</li>
+        </ul>
+      </article>
+      <article class="job rise">
+        <h3>Amazon</h3>
+        <div class="when"><b>Data Operations Analyst</b><span>Apr 2021 – Dec 2022</span></div>
+        <ul>
+          <li>Validated and corrected ILAC data with SQL and Excel checks.</li>
+          <li>Tracked FFT metrics and investigated exceptions.</li>
+          <li>Automated recurring operations reports and dashboards.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+#projects{background:var(--ink);color:var(--bg)}
+#projects .lead{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin-top:40px}
+.proj{background:color-mix(in srgb,var(--bg) 8%,var(--ink));border:1px solid color-mix(in srgb,var(--bg) 18%,var(--ink));border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:14px;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s}
+.proj:hover{transform:translateY(-6px);border-color:var(--red)}
+.proj h3{font-size:22px;font-weight:700}
+.proj p{margin:0;color:color-mix(in srgb,var(--bg) 78%,var(--ink))}
+.stat{font-family:"Inter Tight";font-size:40px;font-weight:700;color:var(--red);line-height:1}
+.stat small{display:block;font:500 14px Inter,sans-serif;color:color-mix(in srgb,var(--bg) 70%,var(--ink));margin-top:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tags span{font-size:13px;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--bg) 14%,var(--ink))}
+.proj a.go{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--red);align-self:flex-start}
+.proj a.go:hover,.proj a.go:focus-visible{color:var(--red);outline:none}
+</style>
+<section id="projects" class="band">
+  <div class="wrap">
+    <h2 class="rise">Projects</h2>
+    <p class="lead rise">Multi-agent systems and RAG pipelines, each with tests or an evaluation harness behind the numbers.</p>
+    <div class="grid" id="pgrid"></div>
+  </div>
+</section>
+
+<style>
+#skills .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(24px,4vw,64px)}
+.sk{display:grid;gap:0}
+.sk div{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.sk div:first-child{border-top:1px solid var(--line)}
+.sk b{font-family:"Inter Tight";font-weight:600;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:6px 12px;border-radius:999px;background:var(--panel);font-size:14px;font-weight:500;transition:background .25s,color .25s}
+.chips span:hover{background:var(--red);color:#fff}
+@media(max-width:860px){#skills .wrap{grid-template-columns:minmax(0,1fr)}.sk div{grid-template-columns:minmax(0,1fr);gap:10px}}
+</style>
+<section id="skills" class="band">
+  <div class="wrap">
+    <div><h2 class="rise">Skills</h2><p class="lead rise">The tools I use to take an LLM feature from prototype to a monitored service.</p></div>
+    <div class="sk" id="sk"></div>
+  </div>
+</section>
+
+<style>
+#edu{background:var(--panel)}
+#edu .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;align-items:end}
+.big{font-family:"Inter Tight";font-weight:700;font-size:clamp(56px,9vw,104px);line-height:.9;color:var(--red)}
+#edu h3{font-size:26px;font-weight:700}
+#edu p{margin:8px 0 0;color:var(--soft)}
+</style>
+<section id="edu" class="band">
+  <div class="wrap">
+    <div class="rise"><div class="big" id="gpa">4.0</div><p>GPA</p></div>
+    <div class="rise"><h3>M.S. Computer Science</h3><p>University of Central Oklahoma</p></div>
+  </div>
+</section>
+
+<style>
+#contact{text-align:left}
+#contact h2{font-size:clamp(36px,6vw,64px);max-width:16ch}
+#contact .row{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px;align-items:center}
+.mail{font-size:clamp(18px,2.4vw,24px);font-weight:600;overflow-wrap:anywhere}
+#copied{color:var(--red);font-weight:600;font-size:15px}
+footer{padding:24px max(5vw,16px);border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+</style>
+<section id="contact" class="band">
+  <div class="wrap">
+    <h2 class="rise">Let's build something that retrieves the right answer.</h2>
+    <p class="lead rise">Open to AI/ML engineering roles in Austin, TX.</p>
+    <div class="row">
+      <span class="mail">deekshith.kanda.111@gmail.com</span>
+      <button class="btn main" id="copy" type="button">Copy email</button>
+      <a class="btn" href="mailto:deekshith.kanda.111@gmail.com">Email me</a>
+      <span id="copied" aria-live="polite"></span>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap">Deekshith Kandagadla · Austin, TX · <a href="https://github.com/deekshithkandagadla">github.com/deekshithkandagadla</a></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  const projects = [
+    {t:'Healthcare Prior Authorization Copilot', s:'100%', sl:'accuracy on 9 labeled synthetic cases, 79 tests passing', d:'A supervisor agent runs four specialist agents (clinical evidence, policy RAG, coverage, criteria) through MCP tools and an A2A coverage service, with hybrid BM25 + embedding retrieval and human review backed by an audit trail.', tags:['MCP','A2A','Hybrid RAG','FHIR','Python'], url:'https://github.com/deekshithkandagadla/healthcare-pa-copilot', l:'View repository'},
+    {t:'Document Intelligence RAG Pipeline', s:'60% → 85%+', sl:'Recall@5 after switching to LLM intent classification', d:'Classifies, retrieves and answers questions over business documents, measured with a custom evaluation harness.', tags:['RAG','LlamaIndex','Embeddings','Python'], url:'https://github.com/deekshithkandagadla/rag_pipeline_llamaindex', l:'View repository'},
+    {t:'AI Course Creator', s:'Live', sl:'multi-agent app on Google Cloud Run', d:'Specialized agents coordinate over the A2A protocol to research, outline and write course content.', tags:['Google ADK','A2A','Docker','Cloud Run'], url:'https://course-creator-442691904653.us-central1.run.app', l:'Open the app'}
+  ];
+  document.getElementById('pgrid').innerHTML = projects.map(p => `
+    <article class="proj rise">
+      <h3>${esc(p.t)}</h3>
+      <div class="stat">${esc(p.s)}<small>${esc(p.sl)}</small></div>
+      <p>${esc(p.d)}</p>
+      <div class="tags">${p.tags.map(x => `<span>${esc(x)}</span>`).join('')}</div>
+      <a class="go" href="${esc(p.url)}">${esc(p.l)}</a>
+    </article>`).join('');
+
+  const skills = [
+    ['Languages', ['Python','SQL','JavaScript','pandas','NumPy','scikit-learn','OOP']],
+    ['AI/ML and NLP', ['LLMs','RAG','Embeddings','Semantic search','Text classification','Prompt engineering','LLM evaluation']],
+    ['Agents and vector DBs', ['LangGraph','Google ADK','MCP','A2A','FAISS','BM25 hybrid search']],
+    ['MLOps', ['Docker','Git','GitHub Actions CI/CD','FastAPI','Model deployment','Monitoring']],
+    ['Cloud', ['GCP Cloud Run','BigQuery','Firebase','Azure fundamentals']]
+  ];
+  document.getElementById('sk').innerHTML = skills.map(([k, v]) => `
+    <div class="rise"><b>${esc(k)}</b><div class="chips">${v.map(x => `<span>${esc(x)}</span>`).join('')}</div></div>`).join('');
+
+  const copyBtn = document.getElementById('copy');
+  copyBtn.addEventListener('click', async () => {
+    const out = document.getElementById('copied');
+    try { await navigator.clipboard.writeText('deekshith.kanda.111@gmail.com'); out.textContent = 'Copied'; }
+    catch (e) { out.textContent = 'Select the address to copy it'; }
+  });
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!still && window.gsap) {
+    if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+
+    if (window.Lenis) {
+      const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+      if (window.ScrollTrigger) lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(t => lenis.raf(t * 1000));
+      gsap.ticker.lagSmoothing(0);
+      document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+        const tgt = document.querySelector(a.getAttribute('href'));
+        if (tgt) { e.preventDefault(); lenis.scrollTo(tgt, { offset: -64 }); }
+      }));
+    }
+
+    const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    intro.from('#hero h1', { y: 40, opacity: 0, duration: .9 })
+         .from('#hero .role, #hero .lead', { y: 24, opacity: 0, duration: .7, stagger: .1 }, '-=.5')
+         .from('#hero .meta, #hero .btns', { y: 16, opacity: 0, duration: .6, stagger: .08 }, '-=.4')
+         .from('.graph', { y: 40, scale: .96, opacity: 0, duration: 1 }, '-=.9')
+         .from('.g-node', { scale: .6, opacity: 0, transformOrigin: '50% 50%', duration: .5, stagger: .07, ease: 'back.out(2)' }, '-=.6');
+
+    const route = ['e1','e2','e3','e4','e5'].map(id => document.getElementById(id));
+    const dot = document.getElementById('dot');
+    const dotTl = gsap.timeline({ repeat: -1, repeatDelay: .4, delay: 1.6 });
+    route.forEach(p => {
+      const len = p.getTotalLength(), o = { v: 0 };
+      dotTl.to(o, { v: 1, duration: .9, ease: 'power1.inOut', onUpdate: () => {
+        const pt = p.getPointAtLength(o.v * len);
+        dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y);
+      }});
+    });
+
+    if (window.ScrollTrigger) {
+      gsap.to('#bar', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });
+      gsap.utils.toArray('.rise').forEach(el => {
+        gsap.from(el, { y: 36, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%' } });
+      });
+      gsap.to('.graph', { y: -30, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
+      const g = { v: 0 }, gpa = document.getElementById('gpa');
+      gsap.to(g, { v: 4, duration: 1.4, ease: 'power2.out', scrollTrigger: { trigger: '#edu', start: 'top 80%' }, onUpdate: () => { gpa.textContent = g.v.toFixed(1); } });
+    }
+  }
+}
+</script>
+</body>
+</html>
